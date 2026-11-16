@@ -1,5 +1,7 @@
 <!-- {{post_list}} -->
- <!doctype html>
+{% load bootstrap4 %}
+
+<!doctype html>
  <html lang="ko">
     <head>
         <meta charset="utf-8">
@@ -31,5 +33,12 @@
                 {% endfor %}
             </tbody>
         </table>
+
+        {{ page_obj }}
+
+        <!-- {% if is_paginated %}
+            {% bootstrap_pagination page_obj size='large' justify_content='center'%}
+        {% endif %} -->
+        {% bootstrap_pagination page_obj size="large" justify_content="center" %}
     </body>
  </html>

@@ -13,6 +13,13 @@ https://docs.djangoproject.com/en/4.2/ref/settings/
 from pathlib import Path
 import os
 
+from django_filters import rest_framework as filters
+
+##############
+import collections
+collections.Callable = collections.abc.Callable
+##############
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 print("BASE_DIR:", BASE_DIR)
@@ -26,7 +33,7 @@ print("BASE_DIR:", BASE_DIR)
 SECRET_KEY = 'django-insecure-=3e%+fe$6z$x=@imem03$)44sffrnrr=bw0y!@j$499nyl1v!x'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = True
 
 ALLOWED_HOSTS = ['*']
 
@@ -45,7 +52,26 @@ INSTALLED_APPS = [
     'rest_framework',
     # Games 애플리케이션
     'games.apps.GamesConfig',
+
+    # 크리스피 양식
+    'crispy_forms',
+
+    # Django nose
+    'django_nose',
 ]
+
+# nose를 사용해 모든 test를 실행
+TEST_RUNNER = 'django_nose.NoseTestSuiteRunner'
+
+# nose가 앱에 대한 커버리지를 측정할 것이다
+NOSE_ARGS = [
+    '--with-coverage',
+    '--cover-erase',
+    '--cover-inclusive',
+    '--cover-package=games',
+]
+
+
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -76,10 +102,38 @@ DATABASES = {
 ## Rest Framework 설정
 # settings.py
 REST_FRAMEWORK = {
-    'DEFAULT_RENDERER_CLASSES': [
-        'rest_framework.renderers.JSONRenderer',
-        'rest_framework.renderers.BrowsableAPIRenderer',
-    ]
+    # 'DEFAULT_RENDERER_CLASSES': [
+    #     # 'rest_framework.renderers.JSONRenderer',
+    #     # 'rest_framework.renderers.BrowsableAPIRenderer',
+    # ]
+    'DEFAULT_PAGINATION_CLASS' : 
+    'rest_framework.pagination.LimitOffsetPagination',
+    'PAGE_SIZE': 5,
+
+    # Default Filter settings
+    'DEFAULT_FILTER_BACKENDS': [
+        # 'filters.DjangoFilterBackend',
+        'django_filters.rest_framework.DjangoFilterBackend',
+        'rest_framework.filters.SearchFilter',
+        'rest_framework.filters.OrderingFilter',
+    ],
+
+    # Authentication settings
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework.authentication.BasicAuthentication',
+        'rest_framework.authentication.SessionAuthentication',
+    ],
+
+    # Throttle settings
+    'DEFAULT_THROTTLE_CLASSES': (
+        'rest_framework.throttling.AnonRateThrottle',
+        'rest_framework.throttling.UserRateThrottle',
+    ),
+    'DEFAULT_THROTTLE_RATES': {
+        'anon': '5/hour',
+        'user': '10/hour',
+        'game-categories': '30/hour'
+    }
 }
 
 TEMPLATES = [

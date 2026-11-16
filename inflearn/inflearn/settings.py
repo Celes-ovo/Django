@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     # Third party
     'django_extensions',
     'debug_toolbar',
+    'bootstrap4',
 
     # Local apps
     'instagram',

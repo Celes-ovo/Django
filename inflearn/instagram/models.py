@@ -46,3 +46,11 @@ class Tag(models.Model):
     
     def __str__(self):
         return self.name
+    
+
+class PostTag(models.Model):
+    post = models.ForeignKey(Post, on_delete=models.CASCADE)
+    tag = models.ForeignKey(Tag, on_delete=models.CASCADE)
+
+    def __str__(self):
+        return f'PostTag object ({self.id})'

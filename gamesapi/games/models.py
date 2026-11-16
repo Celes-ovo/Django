@@ -3,7 +3,8 @@ from django.db import models
 # Create your models here.
 
 class GameCategory(models.Model):
-    name = models.CharField(max_length=200)
+    # name = models.CharField(max_length=200)
+    name = models.CharField(max_length=200, unique=True)
     
     class Meta:
         ordering = ('name',)
@@ -11,16 +12,27 @@ class GameCategory(models.Model):
         return self.name
 
 
-class Games(models.Model):
+class Game(models.Model):
+    ########
+    # 인증된 사용자에 대해서만 업데이트 또는 삭제를 할 수 있도록
+    # 인증되지 않은 모든 요청에는 읽기 전용 접근 권한만 줌.
+    owner = models.ForeignKey(
+        'auth.User',
+        related_name = 'games',
+        on_delete = models.CASCADE,
+    )
+    ########
+
     created = models.DateTimeField(auto_now_add=True)
-    name = models.CharField(max_length = 200, blank = True, default = '')
-    #
+    # name = models.CharField(max_length = 200, blank = True, default = '')
+    name = models.CharField(max_length = 200, blank = True, default = '', unique=True)
+    
+    # game_category = models.CharField(max_length = 200, blank = True, default = '')
     game_category = models.ForeignKey(
-        GameCategory, related_name='games',
+        GameCategory, related_name='game',
         on_delete = models.CASCADE,
     )
     release_date = models.DateTimeField()
-    game_category = models.CharField(max_length = 200, blank = True, default = '')
     played = models.BooleanField(default = False)
 
 
@@ -39,7 +51,8 @@ class Player(models.Model):
     )
 
     created = models.DateTimeField(auto_now_add=True)
-    name = models.CharField(max_length=50, blank=False, default='')
+    # name = models.CharField(max_length=50, blank=False, default='')
+    name = models.CharField(max_length=50, blank=False, default='', unique=True)
     gender = models.CharField(
         max_length=2,
         choices=GENDER_CHOICES,
@@ -59,8 +72,8 @@ class PlayerScore(models.Model):
         on_delete = models.CASCADE,
     )
 
-    games = models.ForeignKey(
-        Player,
+    game = models.ForeignKey(
+        Game,
         on_delete = models.CASCADE,
     )
 
