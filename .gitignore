@@ -1,3 +1,12 @@
 *.pyc
 /__pycache__/
 public/
+__pycache__/
+*.sqlite3
+**/db.sqlite3
+*.db
+*.log
+__init__.py
+*.pyc
+/migrations/
+__pycache__/

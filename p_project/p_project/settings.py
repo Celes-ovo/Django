@@ -34,8 +34,8 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
-    'polls.apps.PollsConfig', 
-    'bookmark.apps.BookmarkConfig',
+    # 'polls.apps.PollsConfig', 
+    # 'bookmark.apps.BookmarkConfig',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     'django_extensions',
     'rest_framework',
     'bootstrap4',
+    'todo',
 ]
 
 MIDDLEWARE = [
