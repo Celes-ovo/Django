@@ -1,0 +1,6 @@
+__pycache__/
+migrations/
+*.pyc
+*.pyo
+*.pyd
+__init__.py
